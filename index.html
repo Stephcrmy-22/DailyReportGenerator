@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shift Report & Handover Generator</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <h1>Shift Report & Handover Generator</h1>
+        <p>Track progress during your shift, generate a summary and handover, then export it to DOCX or PDF.</p>
+      </header>
+
+      <section class="panel controls">
+        <div class="button-row">
+          <button id="startShiftBtn">Start Shift</button>
+          <button id="endShiftBtn" disabled>End Shift</button>
+        </div>
+        <div class="status-row">
+          <div>Shift started at: <strong id="shiftStartTime">Not started</strong></div>
+          <div>Shift ended at: <strong id="shiftEndTime">Not ended</strong></div>
+        </div>
+      </section>
+
+      <section class="panel input-panel">
+        <h2>Progress Input</h2>
+        <textarea id="progressText" placeholder="Describe what you accomplished during the shift..."></textarea>
+        <div class="input-row">
+          <label for="prioritySelect">Priority</label>
+          <select id="prioritySelect">
+            <option value="1">Low</option>
+            <option value="2" selected>Normal</option>
+            <option value="3">High</option>
+            <option value="4">Severe</option>
+          </select>
+          <button id="addEntryBtn" disabled>Add progress entry</button>
+        </div>
+        <div class="entries-container">
+          <h3>Progress entries</h3>
+          <ul id="entryList" class="entry-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>Generated Report</h2>
+        <div class="output-block">
+          <h3>Summary</h3>
+          <pre id="summaryOutput">No summary yet.</pre>
+        </div>
+        <div class="output-block">
+          <h3>Handover</h3>
+          <pre id="handoverOutput">No handover yet.</pre>
+        </div>
+        <div class="button-row export-row">
+          <button id="exportDocxBtn" disabled>Export DOCX</button>
+          <button id="exportPdfBtn" disabled>Export PDF</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
